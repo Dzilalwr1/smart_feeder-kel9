@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Smart Pet Feeder</title><link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header><div><p class="eyebrow">INTERNET OF THINGS</p><h1>Smart Pet Feeder</h1><p class="sub">Pemantauan dan pengelolaan pemberian pakan hewan</p></div><div id="connection" class="pill offline">Menghubungkan...</div></header>
+<main>
+<section class="cards">
+ <article class="card"><span class="muted">Status perangkat</span><strong id="deviceStatus">Menunggu data</strong><small id="lastSeen">Belum ada data perangkat</small></article>
+ <article class="card"><span class="muted">Hewan</span><strong id="petStatus">-</strong><small>Sensor FC-51</small></article>
+ <article class="card"><span class="muted">Jarak permukaan pakan</span><strong id="distance">-</strong><small>Sensor HC-SR04</small></article>
+ <article class="card"><span class="muted">Ketersediaan pakan</span><strong id="foodStatus">-</strong><small>Berdasarkan ambang jarak</small></article>
+</section>
+<section class="panel actions">
+ <div><h2>Kontrol pemberian pakan</h2><p class="muted">Perintah manual akan diproses perangkat setelah memeriksa sensor pakan.</p></div>
+ <button id="feedBtn">Berikan pakan sekarang</button><span id="actionMessage" class="muted"></span>
+</section>
+<section class="panel">
+ <h2>Pengaturan perangkat</h2>
+ <form id="settingsForm" class="settings">
+  <label>Jadwal pertama <input type="time" id="schedule1" required></label>
+  <label>Jadwal kedua <input type="time" id="schedule2" required></label>
+  <label>Sudut tertutup (°) <input type="number" id="closedAngle" min="0" max="180" required></label>
+  <label>Sudut terbuka (°) <input type="number" id="openAngle" min="0" max="180" required></label>
+  <label>Durasi membuka (ms) <input type="number" id="feedDuration" min="200" max="10000" step="100" required></label>
+  <label>Batas jarak pakan (cm) <input type="number" id="threshold" min="2" max="400" step="0.5" required></label>
+  <label>Waktu tunggu hewan (menit) <input type="number" id="waitMinutes" min="1" max="180" required></label>
+  <button type="submit">Simpan pengaturan</button><span id="settingsMessage" class="muted"></span>
+ </form>
+</section>
+<section class="panel">
+ <div class="section-title"><h2>Riwayat pemberian pakan</h2><button class="secondary" id="refreshBtn">Perbarui</button></div>
+ <div class="table-wrap"><table><thead><tr><th>Waktu</th><th>Sumber</th><th>Status</th><th>Keterangan</th></tr></thead><tbody id="logs"><tr><td colspan="4">Belum ada riwayat.</td></tr></tbody></table></div>
+</section>
+</main>
+<footer>Smart Pet Feeder · Dashboard lokal</footer>
+<script src="/app.js"></script>
+</body></html>
